@@ -4617,7 +4617,7 @@ function applyProfile(){
 
 // ══════ ACCESS CODES: 1–4 weeks at a time, issued by the administrator ══════
 const LIC_KEY='churchAccLicense', LIC_NP_KEY='churchAccNewPw', LIC_ADMIN='josephmusyingi@gmail.com', LIC_LEGACY_DAYS=28, LIC_WARN_DAYS=3, DAY_MS=864e5;
-const LIC_PUB={"kty":"EC","crv":"P-256","x":"IpXgj-iw9C-5r2j3eVLDv4dlk3ZHW2d-GDCJA3BbTjQ","y":"z7ohngW-Gfhoq0aLCDuVAbkxhCB0ua2KZV-lzT9u_t8"};
+const LIC_PUB={"kty":"EC","crv":"P-256","x":"PheoUKrpByPn77em1AG1QRoPjYYp1x16W4Sn_26G9P0","y":"59nEZ4PWtM6qFigsXIMBBKsTsAHnuoijnEnvcD_iIqg"};
 function licLoad(){try{return JSON.parse(localStorage.getItem(LIC_KEY)||'null')}catch(e){return null}}
 function licSave(l){try{localStorage.setItem(LIC_KEY,JSON.stringify(l))}catch(e){}}
 function licRandId(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(12);crypto.getRandomValues(r);let s='';r.forEach((v,i)=>{s+=a[v%a.length];if(i%4===3&&i<11)s+='-'});return s}
@@ -4645,15 +4645,15 @@ async function licApply(raw){
   try{
     if(ma){const n=+ma[1];ok=n===(l.adm||0)&&await licVerify('lic1|'+licReqBase()+'|admin|'+n,ma[2]);
       if(ok){l.adm=n+1;licSave(l);try{sessionStorage.setItem('churchAdminSession','1')}catch(e){}return{ok:true,admin:true}}}
-    else{const days=+mr[1],np=+mr[2];ok=days>0&&await licVerify('lic1|'+licReqBase()+'|'+days+'|'+np,mr[3]);
-      if(ok){const base=Math.max(Date.now(),new Date(l.exp).getTime());l.exp=new Date(base+days*DAY_MS).toISOString();l.renewals=(l.renewals||0)+1;licSave(l);
+    else{const days=+mr[1],np=+mr[2];ok=days>0&&await licVerify('lic1|'+licReqCode()+'|'+days+'|'+np,mr[3]);
+      if(ok){const base=Math.max(Date.now(),new Date(l.exp).getTime());l.exp=new Date(base+days*DAY_MS).toISOString();l.renewals=(l.renewals||0)+1;l.adm=(l.adm||0)+1;licSave(l);
         if(np){try{localStorage.setItem(LIC_NP_KEY,'1')}catch(e){}}return{ok:true,days,np}}}
   }catch(e){}
   return{ok:false,msg:'This code is not valid for this installation, or it has already been used. Ask the administrator for a new one.'};
 }
 function licMailBody(){const l=licEnsure(),p=loadProfile();
   const st=licNever()?'Status: not yet activated':'Access '+(licExpired()?'expired':'expires')+' on: '+licFmt(l.exp);
-  return 'Hello Joseph,\n\nPlease issue an access code for:\nChurch: '+(p.name||'(new church)')+(p.branch?' — '+p.branch:'')+'\nRequest code: '+licReqCode()+'\n'+st+'\nPeriod needed: ___ week(s)\n\nThank you.'}
+  return 'Hello Joseph,\n\nPlease issue an access code for:\nChurch: '+(p.name||'(new church)')+(p.branch?' — '+p.branch:'')+'\nRequest code: '+licReqCode()+'\n'+st+'\nPeriod needed: ___ (30 days / 3 months / 6 months / 1 year / custom)\n\nThank you.'}
 function licRenderPanel(el){
   ['expPanel','renewPanel'].forEach(id=>{const e=document.getElementById(id);if(e)e.innerHTML=''});
   const body=licMailBody(),href='mailto:'+LIC_ADMIN+'?subject='+encodeURIComponent('Access code request — '+(CH.name||'Church Accounting System'))+'&body='+encodeURIComponent(body);
