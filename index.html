@@ -4617,7 +4617,7 @@ function applyProfile(){
 
 // ══════ ACCESS CODES: 1–4 weeks at a time, issued by the administrator ══════
 const LIC_KEY='churchAccLicense', LIC_NP_KEY='churchAccNewPw', LIC_ADMIN='josephmusyingi@gmail.com', LIC_LEGACY_DAYS=28, LIC_WARN_DAYS=3, DAY_MS=864e5;
-const LIC_PUB={"kty":"EC","crv":"P-256","x":"PheoUKrpByPn77em1AG1QRoPjYYp1x16W4Sn_26G9P0","y":"59nEZ4PWtM6qFigsXIMBBKsTsAHnuoijnEnvcD_iIqg"};
+const LIC_PUB={"kty":"EC","crv":"P-256","x":"p9rn7CpEFEke4f-Z84w8zmps1PfKMiX-AILTPYGV2yE","y":"Q3HQ4OFwouKJv5eC0nxAUNXkW1UnXaijj-FkT4hLL3M"};
 function licLoad(){try{return JSON.parse(localStorage.getItem(LIC_KEY)||'null')}catch(e){return null}}
 function licSave(l){try{localStorage.setItem(LIC_KEY,JSON.stringify(l))}catch(e){}}
 function licRandId(){const a='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(12);crypto.getRandomValues(r);let s='';r.forEach((v,i)=>{s+=a[v%a.length];if(i%4===3&&i<11)s+='-'});return s}
